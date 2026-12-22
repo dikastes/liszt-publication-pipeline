@@ -1,0 +1,21 @@
+# Beispielkonfiguration für portal-publish.
+# Kopieren nach pipeline.toml und anpassen; pipeline.toml ist in .gitignore.
+
+[source]
+url = "http://localhost:8000/edwoca/export/statistics.json"
+timeout_seconds = 30
+max_retries = 3
+backoff_seconds = 0.5
+# Optional: Umgebungsvariable mit Bearer-Token für den Export-Endpunkt.
+# token_env = "EDWOCA_EXPORT_TOKEN"
+# Alternative lokale Quelle für Entwicklung/Tests (nicht zusammen mit url):
+# file = "./tests/fixtures/statistics_valid.json"
+
+[storage]
+# Relative Pfade werden relativ zum Verzeichnis dieser Datei aufgelöst.
+# Platzhalter: lokal mit DDEV z. B. "../ddev-liszt-portal-v12/var/portal-export".
+snapshot_dir = "../typo3-project/var/portal-export"
+keep_last = 10
+# Optional: Snapshots, die älter als max_age_days sind, werden zusätzlich
+# aufgeräumt (aktiver und gerade geschriebener Snapshot bleiben immer).
+# max_age_days = 30

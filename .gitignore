@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Local configuration and secrets
+pipeline.toml
+.env
+*.env
+
+# Local snapshot/test directories
+var/
+snapshot-test/
+tests/tmp/
+portal-export/
+*.tmp/

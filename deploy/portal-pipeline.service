@@ -1,0 +1,14 @@
+[Unit]
+Description=Portal export snapshot pipeline (Edwoca -> TYPO3)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/portal-pipeline
+EnvironmentFile=-/etc/portal-pipeline.env
+ExecStart=/opt/portal-pipeline/.venv/bin/portal-publish run --config /etc/portal-pipeline.toml --log-format json
+User=portal-publish
+Group=portal-publish
+# Exit codes: 0 success, 1 config/validation, 2 fetch, 3 locked, 4 internal
+# Non-zero exit codes mark the service run as failed in journald/systemd.

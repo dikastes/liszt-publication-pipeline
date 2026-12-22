@@ -1,0 +1,10 @@
+[Unit]
+Description=Run portal export pipeline periodically
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+Unit=portal-pipeline.service
+
+[Install]
+WantedBy=timers.target
