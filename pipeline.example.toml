@@ -14,7 +14,7 @@ backoff_seconds = 0.5
 [storage]
 # Relative Pfade werden relativ zum Verzeichnis dieser Datei aufgelöst.
 # Platzhalter: lokal mit DDEV z. B. "../ddev-liszt-portal-v12/var/portal-export".
-snapshot_dir = "../typo3-project/var/portal-export"
+snapshot_dir = "../ddev-liszt-portal-v12/var/portal-export"
 keep_last = 10
 # Optional: Snapshots, die älter als max_age_days sind, werden zusätzlich
 # aufgeräumt (aktiver und gerade geschriebener Snapshot bleiben immer).
